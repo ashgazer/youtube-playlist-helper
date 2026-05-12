@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Playlist S/E Navigator",
+  "version": "0.2.0",
+  "description": "Navigate YouTube playlists by season and episode number parsed from video titles.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["*://*.youtube.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Playlist S/E Navigator"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["parser.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

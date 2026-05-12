@@ -1,0 +1,280 @@
+:root {
+  --bg: #0f0f0f;
+  --bg-elev: #1f1f1f;
+  --bg-hover: #2a2a2a;
+  --bg-active: #14365a;
+  --fg: #f1f1f1;
+  --fg-muted: #aaa;
+  --fg-faint: #6b6b6b;
+  --accent: #3ea6ff;
+  --border: #303030;
+  --danger: #ff6b6b;
+  --warn: #f1c862;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --bg-elev: #f3f3f3;
+    --bg-hover: #e8e8e8;
+    --bg-active: #d9ecff;
+    --fg: #0f0f0f;
+    --fg-muted: #555;
+    --fg-faint: #999;
+    --accent: #1976d2;
+    --border: #d8d8d8;
+    --danger: #c0382b;
+    --warn: #8a6d00;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  width: 380px;
+  max-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.playlist-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-title:empty {
+  display: none;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--bg-elev);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent);
+}
+
+#jump {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+}
+
+.toolbar button {
+  flex: 1;
+}
+
+.status {
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--fg-muted);
+  min-height: 14px;
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 4px 8px;
+  max-height: 420px;
+}
+
+.season {
+  margin: 4px 0 2px;
+}
+
+.season-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+}
+
+.season-header:hover {
+  background: var(--bg-elev);
+}
+
+.season-header .chev {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.season.collapsed .season-header .chev {
+  transform: rotate(-90deg);
+}
+
+.season.collapsed .episodes {
+  display: none;
+}
+
+.episodes {
+  display: flex;
+  flex-direction: column;
+}
+
+.episode {
+  display: grid;
+  grid-template-columns: 16px 48px 1fr auto;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  align-items: center;
+}
+
+.episode:hover {
+  background: var(--bg-hover);
+}
+
+.episode.focused {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.episode.playing {
+  background: var(--bg-active);
+}
+
+.episode.watched .title,
+.episode.watched .duration {
+  color: var(--fg-faint);
+}
+
+.episode .mark {
+  font-size: 11px;
+  color: var(--fg-faint);
+  text-align: center;
+}
+
+.episode.watched .mark {
+  color: var(--accent);
+}
+
+.episode .se {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.episode.unmatched .se,
+.episode.low-confidence .se {
+  color: var(--warn);
+}
+
+.episode .title {
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.episode .duration {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.episode.unmatched .se {
+  color: var(--fg-muted);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  gap: 8px;
+}
+
+button {
+  background: var(--bg-elev);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--bg-hover);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.count,
+.runtime {
+  font-size: 11px;
+  color: var(--fg-muted);
+}
+
+.runtime {
+  flex: 1;
+  text-align: center;
+}
+
+.empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: var(--fg-muted);
+  font-size: 12px;
+}

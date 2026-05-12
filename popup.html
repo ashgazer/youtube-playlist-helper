@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Playlist S/E Navigator</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div id="playlist-title" class="playlist-title"></div>
+      <input
+        id="jump"
+        type="text"
+        placeholder="Jump to S2E14, 2x14, 14"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <input
+        id="search"
+        type="text"
+        placeholder="Search titles…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div class="toolbar">
+        <button id="resume" type="button" title="Jump to the last watched video">Resume</button>
+        <button id="next-unwatched" type="button" title="Jump to the next unwatched episode (n)">
+          Next unwatched
+        </button>
+      </div>
+    </header>
+
+    <div id="status" class="status"></div>
+
+    <main id="list" class="list" aria-live="polite"></main>
+
+    <footer>
+      <button id="refresh" type="button" title="Re-scrape playlist">Refresh</button>
+      <span id="runtime" class="runtime"></span>
+      <span id="count" class="count"></span>
+    </footer>
+
+    <script src="parser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
